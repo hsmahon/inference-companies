@@ -1,6 +1,6 @@
 # Inference Companies
 
-A curated tracker of **startup-focused AI inference companies** — covering headcount, funding stage, amount raised, and careers pages.
+A curated tracker of AI inference infrastructure: private startups, publicly listed providers, and acquired businesses with relevant inference products.
 
 🌐 **Live page:** https://hsmahon.github.io/inference-companies/
 
@@ -10,14 +10,25 @@ A curated tracker of **startup-focused AI inference companies** — covering hea
 
 | Field | Description |
 |---|---|
-| **Company** | Startup name |
-| **Headcount** | Employee count snapshot |
-| **Funding Round** | Latest known series (Seed, Series A–E, Strategic, etc.) |
-| **Amount Raised** | Dollar amount from the most recent disclosed round |
-| **Careers Page** | Direct link to open roles |
-| **Sources** | Public sources used for headcount and funding data |
+| **Company** | Provider or operating brand |
+| **Deployed Power** | Sourced or clearly labeled estimates; missing figures are N/A |
+| **Potential Annual Revenue** | Illustrative power-based estimate, not reported revenue or guidance |
+| **Headcount** | Sourced employee or associated-profile snapshot |
+| **Funding Round** | Latest sourced round or offering shown; separate from ownership |
+| **Amount Raised** | Amount for the cited round or offering, not lifetime capital or acquisition price |
+| **Ownership** | Private, publicly listed (with ticker), acquired (with parent), or announced deal |
+| **Careers Page** | Company job board or recruiting page |
+| **Sources** | Public sources for the data and status shown |
+
+Announcements and signed agreements are not proof that a transaction has closed. Where relevant, acquired brands retain their standalone funding history. Leave unverified metrics blank (displayed as N/A); do not substitute planned capacity or company-wide contracted power for deployed inference capacity.
 
 ## Changelog
+
+### Version 0.4 (2026-12-03)
+
+- Restored Nebius as a Nasdaq-listed inference provider (NBIS) and noted its completed Eigen AI acquisition. Added tickers for Cerebras and NVIDIA.
+- Recorded Qualcomm's completed Modular acquisition and the announced Nscale–Anyscale agreement separately. Clarified that Groq's NVIDIA agreement is a license and SambaNova's Intel relationship is a collaboration.
+- Added Parasail, Featherless AI, and fal. Refreshed financing for Modal, Fireworks AI, Baseten, Runpod, and Hyperbolic.
 
 ### Version 0.3 (2026-05-04)
 
