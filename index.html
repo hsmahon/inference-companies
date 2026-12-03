@@ -158,7 +158,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1240px;
+      min-width: 1360px;
     }
 
     th, td {
@@ -271,6 +271,12 @@
     .badge.public { border-color: #815047; color: var(--rose); background: var(--rose-wash); }
     .badge.undisclosed { border-color: #565b52; color: var(--muted); background: #232620; }
 
+    .badge.private { color: var(--muted); }
+    .badge.acquired { border-color: #426b50; color: var(--green); background: var(--green-wash); }
+    .badge.pending { border-color: #386d82; color: var(--blue); background: var(--blue-wash); }
+    .ownership { display: grid; justify-items: start; gap: 4px; }
+    .ownership small { color: var(--muted); font-size: .7rem; }
+
     .amount {
       font-weight: 600;
       letter-spacing: 0;
@@ -330,7 +336,7 @@
       .subtitle { font-size: 1rem; }
       th, td { padding: 13px 12px; font-size: .78rem; }
       th { font-size: .65rem; }
-      table { min-width: 1120px; }
+      table { min-width: 1220px; }
     }
 
     @media (max-width: 720px) {
@@ -406,6 +412,8 @@
         justify-content: center;
       }
 
+      .ownership .badge { width: auto; min-width: 92px; }
+
       td::before {
         content: attr(data-label);
         font-family: var(--mono);
@@ -446,9 +454,10 @@
     <section class="hero">
       <p class="kicker">Neocloud Radar</p>
       <h1>TOKEN FACTORIES</h1>
-      <p class="subtitle">Startup-focused AI inference companies. Headcount and funding details sourced from public pages linked below.</p>
+      <p class="subtitle">A tracker of AI inference startups, public companies, and acquired providers. Sources are linked in each row.</p>
       <div class="meta">
         <span class="chip"><span class="dot" aria-hidden="true"></span><span id="companyCount">Companies tracked</span></span>
+        <span class="chip">Updated <time datetime="2026-12-03">Dec 3, 2026</time></span>
       </div>
     </section>
 
@@ -463,6 +472,7 @@
               <th data-col="3" data-type="num">Headcount <span class="sort-arrow" aria-hidden="true"></span></th>
               <th data-col="4" data-type="tier">Funding Round <span class="sort-arrow" aria-hidden="true"></span></th>
               <th data-col="5" data-type="money">Amount Raised <span class="sort-arrow" aria-hidden="true"></span></th>
+              <th>Ownership</th>
               <th>Careers Page</th>
               <th>Sources</th>
             </tr>
@@ -473,8 +483,9 @@
               <td data-label="Deployed Power" class="power" title="Known named IT load. Cerebras has begun delivering a separate 750 MW OpenAI commitment in tranches through 2028."><a href="https://www.sec.gov/Archives/edgar/data/2042022/000121390026056212/ea0288695-10q_whitefiber.htm">5+ MW</a></td>
               <td data-label="Annual Revenue" class="revenue" title="Illustrative estimate using $10M of annual revenue per deployed MW.">$50M</td>
               <td data-label="Headcount" data-val="980">980</td>
-              <td data-label="Funding Round" data-val="public"><span class="badge public">Public</span></td>
+              <td data-label="Funding Round" data-val="ipo"><span class="badge public">IPO</span></td>
               <td data-label="Amount Raised" data-val="6380" class="amount">$6.38B</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge public">Public · CBRS</span></span></td>
               <td data-label="Careers"><a href="https://www.cerebras.ai/open-positions">cerebras.ai/open-positions</a></td>
               <td data-label="Sources"><a href="https://www.linkedin.com/company/cerebras-systems/jobs/">Headcount</a> | <a href="https://www.cerebras.ai/press-release/cerebras-systems-announces-closing-of-initial-public-offering">Funding</a></td>
             </tr>
@@ -483,10 +494,11 @@
               <td data-label="Deployed Power" class="power" title="Global customer-installed Blackwell infrastructure, not NVIDIA-owned data-center capacity."><a href="https://s201.q4cdn.com/141608511/files/doc_financials/2026/ar/2026-annual-report-web-Hyperlinks.pdf">9 GW</a></td>
               <td data-label="Annual Revenue" class="revenue" title="Illustrative ecosystem revenue potential using $10B per deployed GW. This is not NVIDIA revenue because the capacity is customer-installed.">$90B</td>
               <td data-label="Headcount" data-val="50250">50,250</td>
-              <td data-label="Funding Round" data-val="public"><span class="badge public">Public</span></td>
+              <td data-label="Funding Round" data-val="na"><span class="badge undisclosed">N/A</span></td>
               <td data-label="Amount Raised" data-val="0" class="amount">N/A</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge public">Public · NVDA</span></span></td>
               <td data-label="Careers"><a href="https://www.nvidia.com/en-us/about-nvidia/careers/">nvidia.com/careers</a></td>
-              <td data-label="Sources"><a href="https://www.linkedin.com/company/nvidia">Headcount</a> | <a href="https://www.nvidia.com/en-us/about-nvidia/">Funding</a></td>
+              <td data-label="Sources"><a href="https://www.linkedin.com/company/nvidia">Headcount</a> | <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf#page=121">Listing</a></td>
             </tr>
             <tr>
               <td data-label="Company">Clarifai</td>
@@ -495,6 +507,7 @@
               <td data-label="Headcount" data-val="52">52</td>
               <td data-label="Funding Round" data-val="C"><span class="badge series">Series C</span></td>
               <td data-label="Amount Raised" data-val="60" class="amount">$60M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
               <td data-label="Careers"><a href="https://www.clarifai.com/company/careers">clarifai.com/company/careers</a></td>
               <td data-label="Sources"><a href="https://www.linkedin.com/company/clarifai">Headcount</a> | <a href="https://www.clarifai.com/blog/clarifai-raises-60m-series-c-to-fuel-growth-of-its-ai-lifecycle-platform">Funding</a></td>
             </tr>
@@ -505,6 +518,7 @@
               <td data-label="Headcount" data-val="416">416</td>
               <td data-label="Funding Round" data-val="C"><span class="badge series">Series C</span></td>
               <td data-label="Amount Raised" data-val="800" class="amount">$800M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
               <td data-label="Careers"><a href="https://www.together.ai/careers">together.ai/careers</a></td>
               <td data-label="Sources"><a href="https://www.linkedin.com/company/togethercomputer/jobs">Headcount</a> | <a href="https://www.together.ai/blog/announcing-our-series-c">Funding</a></td>
             </tr>
@@ -513,10 +527,11 @@
               <td data-label="Deployed Power" class="power" title="Conservative lower-bound estimate for Modal's 20,000+ concurrent mixed-GPU pool. This is multi-cloud capacity, not owned facility power."><a href="https://modal.com/blog/gpu-health">1+ MW</a></td>
               <td data-label="Annual Revenue" class="revenue" title="Illustrative estimate using the displayed conservative power figure and $10M of annual revenue per deployed MW.">$10M</td>
               <td data-label="Headcount" data-val="193">193</td>
-              <td data-label="Funding Round" data-val="B"><span class="badge series">Series B</span></td>
-              <td data-label="Amount Raised" data-val="87" class="amount">$87M</td>
+              <td data-label="Funding Round" data-val="C"><span class="badge series">Series C</span></td>
+              <td data-label="Amount Raised" data-val="355" class="amount">$355M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
               <td data-label="Careers"><a href="https://modal.com/company#careers">modal.com/company#careers</a></td>
-              <td data-label="Sources"><a href="https://www.linkedin.com/company/modal-labs/jobs/">Headcount</a> | <a href="https://modal.com/blog/announcing-our-series-b">Funding</a></td>
+              <td data-label="Sources"><a href="https://www.linkedin.com/company/modal-labs/jobs/">Headcount</a> | <a href="https://modal.com/blog/modal-series-c">Funding</a></td>
             </tr>
             <tr>
               <td data-label="Company">Etched</td>
@@ -525,6 +540,7 @@
               <td data-label="Headcount" data-val="491">491</td>
               <td data-label="Funding Round" data-val="B"><span class="badge series">Series B</span></td>
               <td data-label="Amount Raised" data-val="500" class="amount">$500M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
               <td data-label="Careers"><a href="https://www.etched.com/join">etched.com/join</a></td>
               <td data-label="Sources"><a href="https://www.linkedin.com/company/etched-ai/jobs">Headcount</a> | <a href="https://www.cbinsights.com/company/etched/financials">Funding</a></td>
             </tr>
@@ -533,20 +549,22 @@
               <td data-label="Deployed Power" class="power" title="The supplied provider comparison discusses Fireworks alongside Baseten but does not state current or planned MW.">N/A</td>
               <td data-label="Annual Revenue" class="revenue" title="Cannot estimate without disclosed deployed power.">N/A</td>
               <td data-label="Headcount" data-val="249">249</td>
-              <td data-label="Funding Round" data-val="C"><span class="badge series">Series C</span></td>
-              <td data-label="Amount Raised" data-val="250" class="amount">$250M</td>
+              <td data-label="Funding Round" data-val="D"><span class="badge series">Series D</span></td>
+              <td data-label="Amount Raised" data-val="1500" class="amount">$1.5B</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
               <td data-label="Careers"><a href="https://fireworks.ai/careers">fireworks.ai/careers</a></td>
-              <td data-label="Sources"><a href="https://www.linkedin.com/company/fireworks-ai/jobs/">Headcount</a> | <a href="https://www.businesswire.com/news/home/20251028604819/en/Fireworks-AI-Raises-250M-Series-C-to-Lead-the-AI-Inference-Market">Funding</a></td>
+              <td data-label="Sources"><a href="https://www.linkedin.com/company/fireworks-ai/jobs/">Headcount</a> | <a href="https://fireworks.ai/news/fireworks-raises-1-5-billion-series-d">Funding</a></td>
             </tr>
             <tr>
               <td data-label="Company">Baseten</td>
               <td data-label="Deployed Power" class="power" title="Current deployed power is not stated. The supplied provider comparison says Baseten is building 20 MW of owned capacity and renting the remainder.">N/A</td>
               <td data-label="Annual Revenue" class="revenue" title="Cannot estimate from current deployed power because only planned owned capacity is stated.">N/A</td>
               <td data-label="Headcount" data-val="319">319</td>
-              <td data-label="Funding Round" data-val="E"><span class="badge series">Series E</span></td>
-              <td data-label="Amount Raised" data-val="300" class="amount">$300M</td>
+              <td data-label="Funding Round" data-val="F"><span class="badge series">Series F</span></td>
+              <td data-label="Amount Raised" data-val="1500" class="amount">$1.5B</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
               <td data-label="Careers"><a href="https://www.baseten.co/resources/careers/">baseten.co/resources/careers</a></td>
-              <td data-label="Sources"><a href="https://www.linkedin.com/company/baseten/jobs">Headcount</a> | <a href="https://www.baseten.co/blog/announcing-baseten-s-300m-series-e/">Funding</a></td>
+              <td data-label="Sources"><a href="https://www.linkedin.com/company/baseten/jobs">Headcount</a> | <a href="https://www.baseten.co/blog/announcing-our-series-f/">Funding</a> | <a href="https://www.baseten.co/blog/blaxel-is-joining-baseten-to-build-the-future-of-agentic-cloud/">Blaxel acquisition</a></td>
             </tr>
             <tr>
               <td data-label="Company">Modular</td>
@@ -555,28 +573,31 @@
               <td data-label="Headcount" data-val="387">387</td>
               <td data-label="Funding Round" data-val="C"><span class="badge series">Series C</span></td>
               <td data-label="Amount Raised" data-val="250" class="amount">$250M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge acquired">Acquired</span><small>Qualcomm · July 2026</small></span></td>
               <td data-label="Careers"><a href="https://www.modular.com/company/careers">modular.com/company/careers</a></td>
-              <td data-label="Sources"><a href="https://www.linkedin.com/company/modular-ai/jobs/">Headcount</a> | <a href="https://www.modular.com/blog/modular-raises-250m-to-scale-ais-unified-compute-layer">Funding</a></td>
+              <td data-label="Sources"><a href="https://www.linkedin.com/company/modular-ai/jobs/">Headcount</a> | <a href="https://www.modular.com/blog/modular-raises-250m-to-scale-ais-unified-compute-layer">Funding</a> | <a href="https://www.qualcomm.com/news/releases/2026/07/qualcomm-completes-acquisition-of-modular">Acquisition closed</a></td>
             </tr>
             <tr>
-              <td data-label="Company">Deep Infra</td>
+              <td data-label="Company">DeepInfra</td>
               <td data-label="Deployed Power" class="power" title="Conservative current figure from the supplied provider comparison, which states 2-3 MW across approximately 2,000 accelerator cards and at best 20 MW planned."><a href="https://deepinfra.ai/">2+ MW</a></td>
               <td data-label="Annual Revenue" class="revenue" title="Illustrative estimate using the displayed conservative power figure and $10M of annual revenue per deployed MW.">$20M</td>
               <td data-label="Headcount" data-val="33">33</td>
               <td data-label="Funding Round" data-val="B"><span class="badge series">Series B</span></td>
               <td data-label="Amount Raised" data-val="107" class="amount">$107M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
               <td data-label="Careers"><a href="https://jobs.gem.com/deep-infra">jobs.gem.com/deep-infra</a></td>
-              <td data-label="Sources"><a href="https://www.linkedin.com/company/deep-infra">Headcount</a> | <a href="https://www.globenewswire.com/news-release/2026/05/04/3286977/0/en/deepinfra-closes-107m-series-b-to-power-production-scale-ai-inference.html">Funding</a></td>
+              <td data-label="Sources"><a href="https://www.linkedin.com/company/deep-infra">Headcount</a> | <a href="https://deepinfra.com/series-b">Funding</a></td>
             </tr>
             <tr>
               <td data-label="Company">Hyperbolic</td>
               <td data-label="Deployed Power" class="power" title="Conservative compute-system estimate for Hyperbolic's marketed access to 1,000+ H100 GPUs across providers."><a href="https://app.hyperbolic.ai/gpus">1.3+ MW</a></td>
               <td data-label="Annual Revenue" class="revenue" title="Illustrative estimate using the displayed conservative power figure and $10M of annual revenue per deployed MW.">$13M</td>
               <td data-label="Headcount" data-val="39">39</td>
-              <td data-label="Funding Round" data-val="A"><span class="badge series">Series A</span></td>
-              <td data-label="Amount Raised" data-val="12" class="amount">$12M</td>
+              <td data-label="Funding Round" data-val="A1"><span class="badge series">Series A1</span></td>
+              <td data-label="Amount Raised" data-val="30" class="amount">$30M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
               <td data-label="Careers"><a href="https://jobs.ashbyhq.com/hyperbolic">jobs.ashbyhq.com/hyperbolic</a></td>
-              <td data-label="Sources"><a href="https://www.linkedin.com/company/hyperbolic-labs">Headcount</a> | <a href="https://www.hyperbolic.ai/blog/from-the-ceo-hyperbolic-secures-series-a">Funding</a></td>
+              <td data-label="Sources"><a href="https://www.linkedin.com/company/hyperbolic-labs">Headcount</a> | <a href="https://www.hyperbolic.ai/blog/a1-funding">Funding</a></td>
             </tr>
             <tr>
               <td data-label="Company">Anyscale</td>
@@ -585,18 +606,20 @@
               <td data-label="Headcount" data-val="768">768</td>
               <td data-label="Funding Round" data-val="C"><span class="badge series">Series C</span></td>
               <td data-label="Amount Raised" data-val="100" class="amount">$100M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge pending">Deal announced</span><small>Nscale · July 2026</small></span></td>
               <td data-label="Careers"><a href="https://www.anyscale.com/careers">anyscale.com/careers</a></td>
-              <td data-label="Sources"><a href="https://www.linkedin.com/company/joinanyscale/jobs/">Headcount</a> | <a href="https://www.anyscale.com/press/anyscale-secures-100m-series-c-at-1b-valuation-to-radically-simplify-scaling-and-productionizing-ai-applications">Funding</a></td>
+              <td data-label="Sources"><a href="https://www.linkedin.com/company/joinanyscale/jobs/">Headcount</a> | <a href="https://www.anyscale.com/press/anyscale-secures-100m-series-c-at-1b-valuation-to-radically-simplify-scaling-and-productionizing-ai-applications">Funding</a> | <a href="https://www.nscale.com/press-releases/nscale-acquires-anyscale">Acquisition agreement</a></td>
             </tr>
             <tr>
               <td data-label="Company">Runpod</td>
               <td data-label="Deployed Power" class="power" title="Lower bound from one live Runpod data center. Runpod does not disclose aggregate power across its full provider network."><a href="https://www.runpod.io/blog/new-runpod-datacenter-now-live-ap-in-1">1+ MW</a></td>
               <td data-label="Annual Revenue" class="revenue" title="Illustrative estimate using the displayed conservative power figure and $10M of annual revenue per deployed MW.">$10M</td>
               <td data-label="Headcount" data-val="106">106</td>
-              <td data-label="Funding Round" data-val="seed"><span class="badge seed">Seed</span></td>
-              <td data-label="Amount Raised" data-val="20" class="amount">$20M</td>
+              <td data-label="Funding Round" data-val="A"><span class="badge series">Series A</span></td>
+              <td data-label="Amount Raised" data-val="100" class="amount">$100M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
               <td data-label="Careers"><a href="https://jobs.ashbyhq.com/runpod">jobs.ashbyhq.com/runpod</a></td>
-              <td data-label="Sources"><a href="https://www.linkedin.com/company/runpod-io/life">Headcount</a> | <a href="https://www.businesswire.com/news/home/20240508053225/en/Runpod-Raises-20M-in-Seed-Funding-Co-led-by-Intel-Capital-and-Dell-Technologies-Capital">Funding</a></td>
+              <td data-label="Sources"><a href="https://www.linkedin.com/company/runpod-io/life">Headcount</a> | <a href="https://www.runpod.io/blog/one-million-developers">Funding</a></td>
             </tr>
             <tr>
               <td data-label="Company">Groq</td>
@@ -605,8 +628,9 @@
               <td data-label="Headcount" data-val="312">312</td>
               <td data-label="Funding Round" data-val="other"><span class="badge strategic">Growth</span></td>
               <td data-label="Amount Raised" data-val="650" class="amount">$650M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span><small>NVIDIA license deal</small></span></td>
               <td data-label="Careers"><a href="https://groq.com/careers-at-groq">groq.com/careers-at-groq</a></td>
-              <td data-label="Sources"><a href="https://www.linkedin.com/company/groq/jobs">Headcount</a> | <a href="https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business">Funding</a></td>
+              <td data-label="Sources"><a href="https://www.linkedin.com/company/groq/jobs">Headcount</a> | <a href="https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business">Funding</a> | <a href="https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale">Licensing agreement</a></td>
             </tr>
             <tr>
               <td data-label="Company">SambaNova</td>
@@ -615,15 +639,60 @@
               <td data-label="Headcount" data-val="407">407</td>
               <td data-label="Funding Round" data-val="E"><span class="badge series">Series E</span></td>
               <td data-label="Amount Raised" data-val="350" class="amount">$350M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span><small>Intel collaboration</small></span></td>
               <td data-label="Careers"><a href="https://sambanova.ai/company/careers">sambanova.ai/company/careers</a></td>
-              <td data-label="Sources"><a href="https://www.linkedin.com/company/sambanova">Headcount</a> | <a href="https://sambanova.ai/press/sambanova-unveils-fastest-chip-for-agentic-ai-collaborates-with-intel-and-raises-350m">Funding</a></td>
+              <td data-label="Sources"><a href="https://www.linkedin.com/company/sambanova">Headcount</a> | <a href="https://sambanova.ai/press/sambanova-unveils-fastest-chip-for-agentic-ai-collaborates-with-intel-and-raises-350m">Funding</a> | <a href="https://www.intel.com/content/www/us/en/newsroom/news/data-center/intel-and-sambanova-planning-multi-year-collaboration-for-xeon-based-ai-inference.html">Intel collaboration</a></td>
+            </tr>
+            <tr>
+              <td data-label="Company">Nebius</td>
+              <td data-label="Deployed Power" class="power">N/A</td>
+              <td data-label="Annual Revenue" class="revenue">N/A</td>
+              <td data-label="Headcount" data-val="1500" title="Approximately 1,500 employees at December 31, 2025 per Form 20-F.">1,500</td>
+              <td data-label="Funding Round" data-val="na"><span class="badge undisclosed">N/A</span></td>
+              <td data-label="Amount Raised" data-val="0" class="amount">N/A</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge public">Public · NBIS</span><small>Eigen AI acquired · June 2026</small></span></td>
+              <td data-label="Careers"><a href="https://careers.nebius.com/">careers.nebius.com</a></td>
+              <td data-label="Sources"><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm">Headcount</a> | <a href="https://nebius.com/about">Listing</a> | <a href="https://nebius.com/newsroom/nebius-completes-acquisition-of-eigen-ai">Eigen AI acquisition</a></td>
+            </tr>
+            <tr>
+              <td data-label="Company">Parasail</td>
+              <td data-label="Deployed Power" class="power">N/A</td>
+              <td data-label="Annual Revenue" class="revenue">N/A</td>
+              <td data-label="Headcount">N/A</td>
+              <td data-label="Funding Round" data-val="A"><span class="badge series">Series A</span></td>
+              <td data-label="Amount Raised" data-val="32" class="amount">$32M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
+              <td data-label="Careers"><a href="https://jobs.ashbyhq.com/parasail">Parasail jobs</a></td>
+              <td data-label="Sources"><a href="https://www.prnewswire.com/news-releases/parasail-raises-32m-series-a-to-build-the-supercloud-that-puts-developers-in-control-of-their-ai-302742856.html">Funding</a> | <a href="https://www.parasail.io/">Inference platform</a></td>
+            </tr>
+            <tr>
+              <td data-label="Company">Featherless AI</td>
+              <td data-label="Deployed Power" class="power">N/A</td>
+              <td data-label="Annual Revenue" class="revenue">N/A</td>
+              <td data-label="Headcount">N/A</td>
+              <td data-label="Funding Round" data-val="A"><span class="badge series">Series A</span></td>
+              <td data-label="Amount Raised" data-val="20" class="amount">$20M</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
+              <td data-label="Careers"><a href="https://jobs.ashbyhq.com/featherlessai">Featherless AI jobs</a></td>
+              <td data-label="Sources"><a href="https://featherless.ai/blog/series-a">Funding / inference</a></td>
+            </tr>
+            <tr>
+              <td data-label="Company">fal</td>
+              <td data-label="Deployed Power" class="power">N/A</td>
+              <td data-label="Annual Revenue" class="revenue">N/A</td>
+              <td data-label="Headcount">N/A</td>
+              <td data-label="Funding Round" data-val="F"><span class="badge series">Series F</span></td>
+              <td data-label="Amount Raised" data-val="0" class="amount">Undisclosed</td>
+              <td data-label="Ownership"><span class="ownership"><span class="badge private">Private</span></span></td>
+              <td data-label="Careers"><a href="https://fal.ai/careers">fal.ai/careers</a></td>
+              <td data-label="Sources"><a href="https://fal.ai/blog/series-e-f">Funding</a> | <a href="https://fal.ai/">Media inference</a></td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <p class="footer-note">Headcount values are LinkedIn associated-profile counts captured as a current snapshot; funding labels reflect the best public categorization available from cited sources. Power estimates use conservative single-point figures derived from disclosed accelerator counts and NVIDIA accelerator or system power specifications, excluding facility cooling and electrical overhead. Potential annual revenue applies an <a href="https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/">OpenAI-derived $10M per deployed MW benchmark</a> to the displayed power figure; it is illustrative and not company guidance.</p>
+    <p class="footer-note">Ownership is separate from funding. Announced deals are not treated as closed; licensing and collaboration are not acquisitions. Headcount uses sourced snapshots (typically LinkedIn associated profiles, or company filings where indicated), not comparable real-time counts. Funding amounts refer to the cited round or offering, not lifetime capital or acquisition price. N/A marks a missing or inapplicable figure. Power estimates use conservative single-point figures derived from disclosed accelerator counts and NVIDIA accelerator or system power specifications, excluding facility cooling and electrical overhead. Potential annual revenue applies an <a href="https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/">OpenAI-derived $10M per deployed MW benchmark</a> to the displayed power figure; it is illustrative and not company guidance.</p>
   </main>
 
   <script>
@@ -634,7 +703,7 @@
       if (countEl) countEl.textContent = tbody.rows.length + " companies tracked";
 
       /* ── Sorting ─────────────────────────────────────────────── */
-      const TIER = { seed: 0, a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7, h: 8, other: 8.5, strategic: 9, public: 10 };
+      const TIER = { seed: 0, a: 1, a1: 1.5, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7, h: 8, other: 8.5, strategic: 9, ipo: 10 };
 
       /* ── Headcount display normalization ─────────────────────── */
       Array.from(tbody.rows).forEach((row) => {
